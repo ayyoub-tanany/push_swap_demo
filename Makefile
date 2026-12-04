@@ -1,44 +1,73 @@
 
 NAME = push_swap
+BONUS_NAME = checker
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -I.
+CFLAGS = -Wall -Wextra -Werror
+CPPFLAGS = -I. -Ichecker_bonus
+RM = rm -f
 
 SRC = main.c \
-    operation/swap.c \
-    operation/rotat.c \
-    operation/push.c \
-    operation/reverse_rotat.c \
-    list_function/lst_fun.c \
-	parsing/parsing.c parsing/parsing_utils.c parsing/parsing_util2.c\
+	bench/bench.c \
+	disorder/disorder.c \
 	fill_stack/fill_stack.c \
-	disorder/disorder.c indixing/indixing.c sorting/selection.c sorting/sort_three.c sorting/sort.c\
-	bench/bench.c
+	indixing/indixing.c \
+	list_function/lst_fun.c \
+	operation/push.c \
+	operation/reverse_rotat.c \
+	operation/rotat.c \
+	operation/swap.c \
+	parsing/parsing.c \
+	parsing/parsing_util2.c \
+	parsing/parsing_utils.c \
+	print_stderr/ft_itoa.c \
+	print_stderr/ft_printf.c \
+	print_stderr/ft_putchar.c \
+	print_stderr/ft_put_float.c \
+	print_stderr/ft_putnbr.c \
+	print_stderr/ft_putstr.c \
+	sorting/chunk.c \
+	sorting/radix.c \
+	sorting/selection.c \
+	sorting/sort.c \
+	sorting/sort_three.c
+
+BONUS_SRC = checker_bonus/checker.c \
+	checker_bonus/fill_stack.c \
+	checker_bonus/list_function/lst_fun.c \
+	checker_bonus/parse.c \
+	checker_bonus/checker_ope/push.c \
+	checker_bonus/checker_ope/rotat.c \
+	checker_bonus/checker_ope/r_rotat.c \
+	checker_bonus/checker_ope/swap.c \
+	checker_bonus/utils/parcing_util.c \
+	checker_bonus/utils/parsing_utils.c \
+	checker_bonus/get_next_line/get_next_line.c \
+	checker_bonus/get_next_line/get_next_line_util.c
 
 OBJ = $(SRC:.c=.o)
-
-PRINTF_DIR = ft_printf
-PRINTF_LIB = $(PRINTF_DIR)/libftprintf.a
+BONUS_OBJ = $(BONUS_SRC:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJ) $(PRINTF_LIB)
-	$(CC) $(CFLAGS) $(OBJ) $(PRINTF_LIB) -o $(NAME)
+$(NAME): $(OBJ)
+	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
-$(PRINTF_LIB):
-	$(MAKE) -C $(PRINTF_DIR)
+bonus: $(BONUS_NAME)
 
-%.o: %.c push_swap.h
-	$(CC) $(CFLAGS) -c $< -o $@
+$(BONUS_NAME): $(BONUS_OBJ)
+	$(CC) $(CFLAGS) $(BONUS_OBJ) -o $(BONUS_NAME)
+
+%.o: %.c
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ)
-	$(MAKE) -C $(PRINTF_DIR) clean
+	$(RM) $(OBJ) $(BONUS_OBJ)
 
 fclean: clean
-	rm -f $(NAME)
-	$(MAKE) -C $(PRINTF_DIR) fclean
+	$(RM) $(NAME) $(BONUS_NAME)
 
-re: fclean all
+re: fclean
+	$(MAKE) all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re

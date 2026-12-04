@@ -1,9 +1,9 @@
 #ifndef PUSH_H
 # define PUSH_H
 
-# include "ft_printf/ft_printf.h"
 # include <stdlib.h>
 # include <unistd.h>
+# include <stdarg.h>
 
 typedef struct s_stack
 {
@@ -73,17 +73,24 @@ void	call_rrb(t_stack **b);
 /* helpere */
 char	**ft_split(char const *s, char c);
 int		ft_atoi(const char *str, int *n);
-int	ft_strcmp(const char *s1, const char *s2);
-int	free_split(char **split);
+int		ft_strcmp(const char *s1, const char *s2);
+int		free_split(char **split);
 void	free_arr(int **numbers);
 /* parcing */
-int	parcing(char **av, int ac, t_parse *parse, int **numbers);
-int	fill_stack(t_stack **a, int **numbers, int size);
+int		parcing(char **av, int ac, t_parse *parse, int **numbers);
+int		fill_stack(t_stack **a, int **numbers, int size);
 void	disorder(t_stack *a, t_parse *parse);
 void	indixing(t_stack *a);
 void	selection(t_stack **a, t_stack **b, t_ope *ope);
 void	sort_three(t_stack	**a, t_ope *ope);
 void	sort(t_stack **a, t_stack **b, t_parse *parse, t_ope *ope);
+void	chunk_sort(t_stack **a, t_stack **b, t_ope *ope, t_parse *parse);
+void	radix(t_stack **a, t_stack **b, t_ope *ope);
 void	bench(t_parse *parse, t_ope *ope);
-
+int		ft_printf(const char *format, ...);
+int		put_float(float n);
+char	*ft_itoa(int n);
+int		ft_putchar(char c);
+int		ft_putstr(char *str);
+int		ft_putnbr(int n);
 #endif

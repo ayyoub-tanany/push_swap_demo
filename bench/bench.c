@@ -1,5 +1,4 @@
 #include "push_swap.h"
-#include <stdio.h>
 
 int	total_operations(t_ope *ope)
 {
@@ -11,7 +10,7 @@ int	total_operations(t_ope *ope)
 
 void	bench(t_parse *parse, t_ope *ope)
 {
-	printf("disorder : %.2f %%\n",parse->disorder * 100);
+	ft_printf("disorder : %f %%\n",parse->disorder * 100);
 	if (parse->algo == simple)
 		ft_printf("simple (O(n²))\n");
 	else if (parse->algo == medium)

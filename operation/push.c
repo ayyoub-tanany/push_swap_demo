@@ -11,7 +11,7 @@ void	pa(t_stack **a, t_stack **b)
 	*b = save_first -> next;
 	save_first -> next = *a;
 	*a = save_first;
-	ft_printf("pa\n");
+	write(1,"pa\n",3);
 }
 // send top of a to top of b
 void	pb(t_stack **a, t_stack **b)
@@ -24,5 +24,5 @@ void	pb(t_stack **a, t_stack **b)
 	*a = save_first -> next;
 	save_first -> next = *b;
 	*b = save_first;
-	ft_printf("pb\n");
+	write(1,"pb\n",3);
 }

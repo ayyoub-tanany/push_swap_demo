@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-int	position(t_stack *a, t_stack *node)
+int	position_s(t_stack *a, t_stack *node)
 {
 	int	i;
 
@@ -15,7 +15,7 @@ int	position(t_stack *a, t_stack *node)
 	return (-1);
 }
 
-void	operation(t_stack **a, t_stack **b,  int position, t_ope *ope)
+void	operation_s(t_stack **a, t_stack **b,  int position, t_ope *ope)
 {
 	int	road;
 	int	i;
@@ -48,6 +48,11 @@ void	selection(t_stack **a, t_stack **b, t_ope *ope)
 	t_stack	*tmp1;
 	t_stack *save_min;
 
+	if (lst_size(*a) <= 3)
+	{
+		sort_three(a, ope);
+		return ;
+	}
 	while (*a)
 	{
 		tmp1 = *a;
@@ -58,7 +63,7 @@ void	selection(t_stack **a, t_stack **b, t_ope *ope)
 				save_min = tmp1;
 			tmp1 = tmp1->next;
 		}
-		operation(a, b, position(*a, save_min), ope);
+		operation_s(a, b, position_s(*a, save_min), ope);
 	}
 	while (*b)
 	{

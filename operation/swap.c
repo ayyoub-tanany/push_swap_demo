@@ -36,13 +36,13 @@ void	call_sb(t_stack **b)
 void	sa(t_stack **a)
 {
 	call_sa(a);
-	ft_printf("sa\n");
+	write(1, "sa\n", 3);
 }
 
 void	sb(t_stack **b)
 {
 	call_sb(b);
-	ft_printf("sb\n");
+	write(1, "sb\n", 3);
 }
 
 //swap two node of t_stack a && b
@@ -50,5 +50,5 @@ void	ss(t_stack **a, t_stack **b)
 {
 	call_sa(a);
 	call_sb(b);
-	ft_printf("ss\n");
+	write(1, "ss\n", 3);
 }

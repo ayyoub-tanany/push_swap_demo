@@ -43,19 +43,19 @@ void	call_rrb(t_stack **b)
 void	rra(t_stack **a)
 {
 	call_rra(a);
-	ft_printf("rra\n");
+	write(1, "rra\n", 4);
 }
 
 
 void	rrb(t_stack **b)
 {
 	call_rrb(b);
-	ft_printf("rrb\n");
+	write(1, "rrb\n", 4);
 }
 
 void	rrr(t_stack **a, t_stack **b)
 {
 	call_rra(a);
 	call_rrb(b);
-	ft_printf("rrr\n");
+	write(1, "rrr\n", 4);
 }

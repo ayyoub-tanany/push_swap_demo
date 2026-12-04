@@ -18,19 +18,19 @@ void	sort(t_stack **a, t_stack **b, t_parse *parse, t_ope *ope)
 	initial(ope);
 	if (parse->disorder == 0)
 		return ;
-	if (parse->algo == simple)
+	else if (parse->algo == simple)
 		selection(a, b, ope);
-	sort_three(a,ope);
-	//else if (parse->algo == medium)
-	//	//chunk;
-	//else if (parse->algo == complex)
-	//	//radix;
-	//else if (parse->algo == adaptive)
-	//{
-	//	if (parse->disorder < 0.2)
-	//		selection(a, b, &ope);
-	//	else if (parse->disorder >= 0.2 && parse->disorder < 0.5)
-	//		//chunk;
-	//	//radix;
-	//}	
+	else if (parse->algo == medium)
+		chunk_sort(a, b, ope, parse);
+	else if (parse->algo == complex)
+		radix(a, b, ope);
+	else if (parse->algo == adaptive)
+	{
+		if (parse->disorder < 0.2)
+			selection(a, b, ope);
+		else if (parse->disorder >= 0.2 && parse->disorder < 0.5)
+			chunk_sort(a, b, ope, parse);
+		else
+			radix(a, b, ope);
+	}	
 }
