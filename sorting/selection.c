@@ -48,7 +48,7 @@ void	selection(t_stack **a, t_stack **b, t_ope *ope)
 	t_stack	*tmp1;
 	t_stack *save_min;
 
-	if (lst_size(*a) <= 3)
+	if (lst_size(*a) == 3)
 	{
 		sort_three(a, ope);
 		return ;

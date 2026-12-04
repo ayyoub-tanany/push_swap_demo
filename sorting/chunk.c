@@ -75,6 +75,11 @@ void	chunk_sort(t_stack **a, t_stack **b, t_ope *ope, t_parse *parse)
 	int		i;
 	i = 0;
 	size = chunk_size(parse->size);
+	if (lst_size(*a) == 3)
+	{
+		sort_three(a, ope);
+		return ;
+	}
 	while (*a)
 	{
 		if ((*a)->index < size + i)
